@@ -1,0 +1,57 @@
+/* -----------------------------------------------
+ * TOPBAR - Compact spacing
+ * ----------------------------------------------- */
+
+.fi-topbar-ctn {
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+.fi-topbar {
+    height: 3rem;
+    @apply ring-0 shadow-none bg-white dark:bg-gray-800 relative;
+}
+
+.fi-topbar-item-label {
+    font-size: 0.75rem;
+    line-height: 1rem;
+}
+
+/* -----------------------------------------------
+ * TOPBAR - Visual theme
+ * ----------------------------------------------- */
+
+.fi-topbar-item .fi-topbar-item-btn {
+    @apply rounded-full px-4;
+}
+
+.fi-topbar-item.fi-active .fi-topbar-item-btn {
+    @apply bg-primary-600 dark:bg-primary-500 transition-all duration-300 rounded-full shadow-sm;
+}
+
+.fi-topbar-item.fi-active .fi-topbar-item-label,
+.fi-topbar-item.fi-active .fi-topbar-item-icon,
+.fi-topbar-item.fi-active .fi-topbar-group-toggle-icon {
+    @apply text-primary-50;
+}
+
+.fi-topbar-item .fi-topbar-item-btn .fi-badge {
+    @apply rounded-full bg-primary-600 dark:bg-primary-500 text-white;
+}
+
+.fi-topbar-item.fi-active .fi-topbar-item-btn .fi-badge {
+    @apply bg-primary-50 text-primary-900;
+}
+
+.fi-topbar-nav-groups .fi-dropdown .fi-badge {
+    @apply rounded-full bg-primary-600 dark:bg-primary-500 text-white;
+}
+
+/* -----------------------------------------------
+ * TOPBAR - Dark mode
+ * ----------------------------------------------- */
+
+.dark .fi-topbar-ctn {
+    box-shadow: none;
+    border-bottom-width: 1px;
+    border-bottom-color: rgb(255 255 255 / 0.05);
+}

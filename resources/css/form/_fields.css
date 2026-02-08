@@ -1,0 +1,84 @@
+/* -----------------------------------------------
+ * FORM FIELDS
+ * ----------------------------------------------- */
+
+.fi-fo-field-label {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 500;
+}
+
+.fi-fo-field-wrp {
+    row-gap: 0.25rem;
+}
+
+/* -----------------------------------------------
+ * BUTTONS
+ * ----------------------------------------------- */
+
+.fi-btn {
+    gap: 0.25rem;
+}
+
+.fi-btn.fi-size-sm {
+    padding-left: 0.625rem;
+    padding-right: 0.625rem;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+    font-size: 0.75rem;
+    line-height: 1rem;
+}
+
+.fi-btn.fi-size-md {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+    font-size: 0.75rem;
+    line-height: 1rem;
+}
+
+.fi-btn.fi-size-lg {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+}
+
+/* -----------------------------------------------
+ * BADGES
+ * ----------------------------------------------- */
+
+.fi-badge.fi-size-sm {
+    font-size: 0.625rem;
+    padding-left: 0.375rem;
+    padding-right: 0.375rem;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.fi-badge.fi-size-md {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    padding-top: 0.125rem;
+    padding-bottom: 0.125rem;
+}
+
+/* -----------------------------------------------
+ * REPEATER / BUILDER ITEMS
+ * ----------------------------------------------- */
+
+.fi-fo-repeater-item-content {
+    padding: 0.75rem;
+}
+
+.fi-fo-builder-item-header {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+}

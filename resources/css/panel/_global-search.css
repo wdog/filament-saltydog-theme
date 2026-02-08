@@ -1,0 +1,34 @@
+/* -----------------------------------------------
+ * GLOBAL SEARCH - Visual theme
+ * ----------------------------------------------- */
+
+.fi-global-search-results-ctn {
+    @apply rounded-lg border-0;
+}
+
+.fi-global-search-result-group-header {
+    @apply bg-gray-100 dark:bg-gray-700 p-4;
+}
+
+.fi-global-search-result-group-results {
+    @apply bg-white dark:bg-gray-800;
+}
+
+/* -----------------------------------------------
+ * GLOBAL SEARCH - Compact spacing
+ * ----------------------------------------------- */
+
+.fi-global-search-result-heading {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 500;
+}
+
+.fi-global-search-result-detail-label {
+    font-size: 0.625rem;
+}
+
+.fi-global-search-result-detail-value {
+    font-size: 0.75rem;
+    line-height: 1rem;
+}
