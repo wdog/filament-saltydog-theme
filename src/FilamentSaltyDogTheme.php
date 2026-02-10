@@ -58,8 +58,8 @@ class FilamentSaltyDogTheme implements Plugin
 
     public function register(Panel $panel): void
     {
-        Log::debug("REGISTER CSS");
-        $panel->viteTheme('vendor/wdog/filament-saltydog-theme/resources/css/theme.css');
+        Log::debug('REGISTER CSS');
+        $panel->viteTheme('packages/wdog/filament-saltydog-theme/resources/css/theme.css');
 
         $resolved = [];
         foreach ($this->getDefaultColors() as $name => $color) {

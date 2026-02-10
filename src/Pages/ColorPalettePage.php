@@ -83,14 +83,14 @@ class ColorPalettePage extends Page
                     ->options(
                         collect(config('filament-palette.palette'))
                             ->keys()
-                            ->mapWithKeys(fn($key) => [$key => ucwords(str_replace('_', ' ', $key))])
+                            ->mapWithKeys(fn ($key) => [$key => ucwords(str_replace('_', ' ', $key))])
                             ->all()
                     )
                     ->native(false)
                     ->reactive()
                     ->afterStateUpdated(
-                        function (Set $set, $state) {
-                            if (! $state) {
+                        function (Set $set, $state): void {
+                            if ( ! $state) {
                                 return;
                             }
 
@@ -200,7 +200,7 @@ class ColorPalettePage extends Page
         $allColors = Color::all();
 
         foreach ($colorNames as $name) {
-            if (! isset($allColors[$name])) {
+            if ( ! isset($allColors[$name])) {
                 continue;
             }
 
@@ -245,7 +245,7 @@ class ColorPalettePage extends Page
             $this->makeColorSelect($field, $label, $colorNames),
             View::make('filament-saltydog-theme::palette-preview')
                 ->columnSpan(1)
-                ->viewData(fn(Get $get) => [
+                ->viewData(fn (Get $get) => [
                     'color' => $get($field),
                 ]),
         ];

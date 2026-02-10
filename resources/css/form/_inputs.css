@@ -1,20 +1,161 @@
 /* -----------------------------------------------
- * INPUTS
+ * INPUTS — Rounded wrappers, ring borders,
+ *          focus glow, disabled/invalid states
  * ----------------------------------------------- */
 
-.fi-input {
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-}
+/* ── Input wrapper ── */
 
 .fi-input-wrp {
-    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  @apply rounded-lg bg-gray-100
+            ring-gray-300 dark:ring-gray-100 ring-2
+            dark:bg-gray-700 transition-shadow duration-150;
 }
 
-/* -----------------------------------------------
- * INPUTS - Dark mode
- * ----------------------------------------------- */
+.fi-input-wrp:not(.fi-invalid) {
+  @apply ring-gray-200 dark:ring-gray-700;
+}
 
-.dark .fi-input-wrp {
-    box-shadow: none;
+.fi-input-wrp.fi-disabled {
+  @apply bg-gray-50 dark:bg-gray-900
+           ring-gray-200 dark:ring-gray-800
+           opacity-75;
+}
+
+.fi-input-wrp.fi-invalid {
+  @apply ring-danger-500 dark:ring-danger-400;
+}
+
+/* ── Focus glow (primary palette) ── */
+
+:focus-within.fi-input-wrp {
+  @apply ring-2 ring-primary-500 dark:ring-primary-400
+           shadow-[0_0_0_3px] shadow-primary-500/15
+           dark:shadow-primary-400/15;
+}
+
+:focus-within.fi-input-wrp.fi-invalid {
+  @apply ring-2 ring-danger-500 dark:ring-danger-400
+           shadow-[0_0_0_3px] shadow-danger-500/15
+           dark:shadow-danger-400/15;
+}
+
+/* ── Input text ── */
+
+.fi-input {
+  @apply text-gray-800 dark:text-gray-100
+           placeholder:text-gray-400 dark:placeholder:text-gray-500
+           disabled:bg-gray-50 dark:disabled:bg-gray-900;
+}
+
+/* ── Checkbox & Toggle ── */
+
+.fi-checkbox-input {
+  @apply rounded-md
+           ring-1 ring-gray-300 dark:ring-gray-600
+           checked:ring-primary-500 dark:checked:ring-primary-400;
+}
+
+.fi-fo-toggle,
+.fi-fo-toggle span.inline-block {
+  @apply rounded-full;
+}
+
+.fi-toggle.fi-toggle-on > :first-child,
+.fi-toggle.fi-toggle-off > :first-child {
+  @apply rounded-full;
+}
+
+.fi-fo-toggle-buttons {
+  @apply rounded-lg bg-gray-50 dark:bg-gray-900;
+}
+
+/* ── Select / Dropdown ── */
+
+.choices__item--choice.choices__item--selectable,
+.choices__list--dropdown,
+.choices__list[aria-expanded] {
+  @apply rounded-lg;
+}
+
+.choices__list--multiple .choices__item {
+  @apply rounded-md
+           bg-primary-100 text-primary-700 ring-0
+           dark:bg-primary-400/20 dark:text-primary-300;
+}
+
+/* ── Date/Color pickers ── */
+
+.fi-fo-date-time-picker-panel,
+.fi-fo-color-picker-panel {
+  @apply rounded-lg shadow-lg
+           ring-1 ring-gray-200 dark:ring-gray-700
+           bg-white dark:bg-gray-800;
+}
+
+/* ── Repeater / Builder ── */
+
+.fi-fo-repeater-item,
+.fi-fo-builder-item {
+  @apply rounded-lg
+           ring-1 ring-gray-200 dark:ring-gray-700
+           bg-white dark:bg-gray-800;
+}
+
+.fi-fo-repeater-item-header,
+.fi-fo-builder-item-header {
+  @apply rounded-t-lg
+           bg-gray-50 dark:bg-gray-900;
+}
+
+.fi-fo-builder-block-picker-ctn {
+  @apply rounded-lg bg-white dark:bg-gray-800;
+}
+
+.fi-fo-repeater-add-between-action-ctn {
+  @apply rounded-lg;
+}
+
+.fi-fo-table-repeater {
+  @apply rounded-lg
+           ring-1 ring-gray-200 dark:ring-gray-700
+           bg-white dark:bg-gray-800;
+}
+
+/* ── Rich editor ── */
+
+.fi-fo-rich-editor trix-toolbar .trix-dialog {
+  @apply rounded-lg bg-white dark:bg-gray-800;
+}
+
+/* ── File upload ── */
+
+.fi-fo-file-upload-input-ctn .filepond--root {
+  @apply rounded-lg;
+}
+
+.fi-fo-field-content-col {
+  @apply rounded-lg;
+}
+
+/* ── Tabs ── */
+
+.fi-tabs {
+  @apply rounded-lg bg-gray-50 dark:bg-gray-900;
+}
+
+.fi-tabs-item,
+.fi-tabs-item-active,
+.fi-tabs-item-active span {
+  @apply rounded-md;
+}
+
+/* ── Wizard ── */
+
+.fi-fo-wizard-header,
+.fi-sc-wizard-header {
+  @apply rounded-lg bg-gray-50 dark:bg-gray-900;
+}
+
+.fi-sc-wizard-header-step {
+  @apply rounded-lg;
 }

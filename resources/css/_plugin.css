@@ -1,0 +1,46 @@
+/* ── Select Color Option (inside dropdown) ── */
+.sd-color-option {
+    @apply flex items-center gap-3;
+}
+
+.sd-color-strip {
+    @apply flex rounded overflow-hidden shrink-0;
+}
+
+.sd-color-chip {
+    @apply w-8 h-8;
+}
+
+.sd-color-label {
+    @apply text-sm font-medium;
+}
+
+/* ── Palette Preview (next to select) ── */
+.sd-palette-wrap {
+    @apply flex items-end h-full;
+}
+
+.sd-palette-strip {
+    @apply flex w-full rounded-lg overflow-hidden
+           border border-gray-200 dark:border-white/10;
+}
+
+.sd-palette-swatch {
+    @apply relative flex-1 h-11 cursor-pointer
+           transition-[flex] duration-200 ease-out;
+}
+
+.sd-palette-swatch:hover {
+    @apply flex-[2.5];
+}
+
+.sd-palette-label {
+    @apply absolute inset-0 flex items-center justify-center
+           text-[10px] font-mono font-semibold
+           text-white mix-blend-difference
+           opacity-0 transition-opacity duration-200;
+}
+
+.sd-palette-swatch:hover .sd-palette-label {
+    @apply opacity-100;
+}

@@ -1,259 +1,66 @@
 /* -----------------------------------------------
- * BASE / BODY
+ * LAYOUT — Base surfaces, Material sharp corners,
+ *          focus rings, global resets
  * ----------------------------------------------- */
+
+/* ── Base surfaces ── */
+
+.fi-layout {
+    @apply bg-gray-50 dark:bg-gray-900;
+}
 
 .fi-body {
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    @apply bg-gray-200 dark:bg-gray-800;
+    @apply bg-gray-50 dark:bg-gray-900;
 }
 
-/* -----------------------------------------------
- * SIMPLE LAYOUT (Login, Register, etc.)
- * ----------------------------------------------- */
-
-.fi-simple-main-ctn {
-    @apply bg-gray-100 dark:bg-gray-900;
-}
-
-.fi-simple-main {
-    @apply ring-0 shadow-none bg-gray-50 dark:bg-gray-800 rounded-2xl p-6 border border-gray-300 dark:border-gray-700 relative before:absolute before:inset-1 before:rounded-[calc(var(--radius-2xl)-var(--spacing))] before:border before:bg-white dark:before:bg-gray-800 before:border-gray-300 dark:before:border-gray-700;
-}
-
-.fi-simple-page-content {
-    @apply relative z-10;
-    box-shadow:
-        0 1px 3px 0 rgb(0 0 0 / 0.1),
-        0 1px 2px -1px rgb(0 0 0 / 0.1);
-}
-
-.fi-simple-header-heading {
-    font-size: 1.25rem;
-    line-height: 1.75rem;
-    font-weight: 700;
-}
-
-.fi-simple-header-subheading {
-    font-size: 0.75rem;
-    line-height: 1rem;
-}
-
-/* -----------------------------------------------
- * MAIN CONTENT AREA
- * ----------------------------------------------- */
-
-.fi-main-ctn {
-    @apply bg-gray-100 dark:bg-gray-900 h-[calc(100vh-4rem)] border-s border-t lg:rounded-ss-4xl border-gray-300 dark:border-gray-700 overflow-y-auto grid grid-rows-[auto_auto] justify-between sticky top-0;
-}
-
-.fi-body.fi-body-has-sidebar-fully-collapsible-on-desktop
-    .fi-main-ctn:not(.fi-main-ctn-sidebar-open) {
-    @apply rounded-ss-none;
-}
-
-.fi-body:not(.fi-body-has-topbar) .fi-main-ctn,
-.fi-body.fi-body-has-top-navigation .fi-main-ctn {
-    @apply rounded-ss-none;
-}
-
-.fi-main {
-    @apply block min-h-auto h-auto;
-}
-
-/* -----------------------------------------------
- * PAGE HEADER
- * ----------------------------------------------- */
+/* ── Page header ── */
 
 .fi-header-heading {
-    font-size: 1.25rem;
-    line-height: 1.75rem;
-    font-weight: 600;
+    @apply text-gray-800 dark:text-gray-100;
 }
-
-.fi-header-subheading {
-    font-size: 0.75rem;
-    line-height: 1rem;
-}
-
-/* -----------------------------------------------
- * SECTIONS & CARDS
- * ----------------------------------------------- */
-
-.fi-section {
-    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-}
-
-.fi-section:not(.fi-section-not-contained) {
-    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 1px rgb(0 0 0 / 0.05);
-    box-shadow: var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
-}
-
-.fi-section-header {
-    padding-left: 1rem;
-    padding-right: 1rem;
-    padding-top: 0.625rem;
-    padding-bottom: 0.625rem;
-}
-
-.fi-section-header-heading {
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    font-weight: 600;
-}
-
-.fi-section-header-description {
-    font-size: 0.75rem;
-    line-height: 1rem;
-}
-
-.fi-section-content {
-    padding-left: 1rem;
-    padding-right: 1rem;
-    padding-top: 0.75rem;
-    padding-bottom: 0.75rem;
-}
-
-.fi-section-footer {
-    padding-left: 1rem;
-    padding-right: 1rem;
-    padding-top: 0.625rem;
-    padding-bottom: 0.625rem;
-}
-
-/* -----------------------------------------------
- * MODALS
- * ----------------------------------------------- */
-
-.fi-modal-close-overlay {
-    background-color: rgb(0 0 0 / 0.4);
-}
-
-.fi-modal-window {
-    box-shadow:
-        0 10px 15px -3px rgb(0 0 0 / 0.1),
-        0 4px 6px -4px rgb(0 0 0 / 0.1);
-}
-
-.fi-modal-header {
-    padding-left: 1rem;
-    padding-right: 1rem;
-    padding-top: 0.75rem;
-    padding-bottom: 0.75rem;
-}
-
-.fi-modal-heading {
-    font-size: 1rem;
-    line-height: 1.5rem;
-    font-weight: 600;
-}
-
-.fi-modal-description {
-    font-size: 0.75rem;
-    line-height: 1rem;
-}
-
-.fi-modal-content {
-    padding-left: 1rem;
-    padding-right: 1rem;
-    padding-top: 0.75rem;
-    padding-bottom: 0.75rem;
-}
-
-.fi-modal-footer {
-    padding-left: 1rem;
-    padding-right: 1rem;
-    padding-top: 0.75rem;
-    padding-bottom: 0.75rem;
-}
-
-/* -----------------------------------------------
- * BREADCRUMBS
- * ----------------------------------------------- */
 
 .fi-breadcrumbs-item-label {
-    font-size: 0.75rem;
-    line-height: 1rem;
+    @apply text-gray-700 dark:text-gray-300;
 }
 
-/* -----------------------------------------------
- * USER & TENANT MENUS
- * ----------------------------------------------- */
+/* ── Badge (global) ── */
 
-.fi-user-menu-trigger-text {
-    font-size: 0.75rem;
-    line-height: 1rem;
+.fi-badge {
+    @apply bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-100 rounded-none;
 }
 
-.fi-tenant-menu-trigger-text {
-    font-size: 0.75rem;
-    line-height: 1rem;
+/* ── Avatar ── */
+
+.fi-avatar:not(.fi-circular) {
+    @apply rounded-none;
 }
 
-/* -----------------------------------------------
- * ACCOUNT WIDGET
- * ----------------------------------------------- */
+/* ── Material Design: sharp corners reset ──
+ * Only panel/chrome elements stay sharp.
+ * Form components get rounded in _inputs.css / _fields.css
+ */
 
-.fi-account-widget {
-    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-}
-
-/* -----------------------------------------------
- * WIZARD
- * ----------------------------------------------- */
-
-.fi-sc-wizard-header-step-label {
-    font-size: 0.75rem;
-    line-height: 1rem;
-    font-weight: 500;
-}
-
-.fi-sc-wizard-header-step-description {
-    font-size: 0.625rem;
-}
-
-/* -----------------------------------------------
- * CALLOUT
- * ----------------------------------------------- */
-
-.fi-callout-heading {
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    font-weight: 600;
-}
-
-.fi-callout-description {
-    font-size: 0.75rem;
-    line-height: 1rem;
-}
-
-/* -----------------------------------------------
- * INFOLISTS
- * ----------------------------------------------- */
-
-.fi-in-entry-label {
-    font-size: 0.75rem;
-    line-height: 1rem;
-    font-weight: 500;
-}
-
-/* -----------------------------------------------
- * DARK MODE SURFACE REFINEMENTS
- * ----------------------------------------------- */
-
-.dark .fi-section:not(.fi-section-not-contained) {
-    box-shadow: none;
-}
-
-.dark .fi-modal-close-overlay {
-    background-color: rgb(0 0 0 / 0.6);
-}
-
-.dark .fi-modal-window {
-    box-shadow:
-        0 20px 25px -5px rgb(0 0 0 / 0.1),
-        0 8px 10px -6px rgb(0 0 0 / 0.1);
-}
-
-.dark .fi-simple-page-content {
-    box-shadow: none;
+.fi-wi-stats-overview-stat,
+.fi-tenant-menu,
+.fi-dropdown-panel,
+.fi-topbar-item-active a,
+.fi-topbar-item-active button,
+.fi-tenant-menu-trigger,
+.fi-theme-switcher-btn,
+.fi-dropdown-list-item,
+.fi-ta-color-item,
+.fi-ta-content-grid .fi-ta-record,
+.fi-wi-stats-overview-stat-chart,
+.fi-in-color-item,
+.fi-in-repeatable.fi-contained .fi-in-repeatable-item,
+.fi-no-notification:not(.fi-inline),
+.fi-global-search-results-ctn,
+.fi-pagination-items,
+.fi-simple-main,
+.fi-sidebar-item-btn,
+.fi-absolute-positioning-context,
+.fi-modal:not(.fi-width-screen) .fi-modal-window:not(.fi-modal-slide-over-window),
+.fi-modal:not(.fi-width-screen) .fi-modal-window:not(.fi-modal-slide-over-window) .fi-modal-header.fi-sticky,
+.fi-modal:not(.fi-width-screen) .fi-modal-window:not(.fi-modal-slide-over-window) .fi-modal-footer.fi-sticky {
+    @apply rounded-none;
 }

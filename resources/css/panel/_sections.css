@@ -1,0 +1,26 @@
+/* -----------------------------------------------
+ * SECTIONS — Card-like containers with
+ *            rounded corners and subtle ring
+ * ----------------------------------------------- */
+
+/* ── Base section ── */
+
+.fi-section {
+    @apply rounded-lg
+           ring-1 ring-gray-200 dark:ring-gray-700
+           shadow-sm bg-white dark:bg-gray-800
+           dark:shadow-none;
+}
+
+/* ── Header ── */
+
+.fi-section-header {
+    @apply border-b border-gray-100 dark:border-gray-700;
+}
+
+/* ── Fieldset (same treatment) ── */
+
+.fi-fieldset {
+    @apply rounded-lg
+           ring-1 ring-gray-200 dark:ring-gray-700;
+}
