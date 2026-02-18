@@ -7,16 +7,28 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class UserThemePreference extends Model
 {
-    protected $fillable = [
-        'user_id',
-        'primary_color',
-        'secondary_color',
-        'info_color',
-        'success_color',
-        'warning_color',
-        'danger_color',
-        'gray_color',
-    ];
+    /**
+     * @return array<int, string>
+     */
+    public static function colorFields(): array
+    {
+        return [
+            'primary_color',
+            'info_color',
+            'success_color',
+            'warning_color',
+            'danger_color',
+            'gray_color'
+        ];
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    public function getFillable(): array
+    {
+        return ['user_id', ...static::colorFields()];
+    }
 
     public function user(): BelongsTo
     {

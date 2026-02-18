@@ -9,5 +9,7 @@
 /* Plugin (color palette selector) */
 @import "./_plugin.css";
 
-
-
+@import "./panel/_layout.css";
+@import "./panel/_topbar.css";
+@import './panel/_sidebar.css';
+@import './panel/_sections.css';

@@ -12,7 +12,6 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->unique()->constrained()->cascadeOnDelete();
             $table->string('primary_color')->nullable();
-            $table->string('secondary_color')->nullable();
             $table->string('info_color')->nullable();
             $table->string('success_color')->nullable();
             $table->string('warning_color')->nullable();

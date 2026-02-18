@@ -1,66 +1,38 @@
-/* -----------------------------------------------
- * LAYOUT — Base surfaces, Material sharp corners,
- *          focus rings, global resets
- * ----------------------------------------------- */
 
-/* ── Base surfaces ── */
-
-.fi-layout {
-    @apply bg-gray-50 dark:bg-gray-900;
+.fi-main-content {
+  background-color: transparent;
 }
 
 .fi-body {
-    @apply bg-gray-50 dark:bg-gray-900;
+  @apply bg-white dark:bg-gray-800;
 }
 
-/* ── Page header ── */
-
-.fi-header-heading {
-    @apply text-gray-800 dark:text-gray-100;
+.fi-simple-main-ctn {
+  @apply bg-gray-100 dark:bg-gray-900;
 }
 
-.fi-breadcrumbs-item-label {
-    @apply text-gray-700 dark:text-gray-300;
+.fi-simple-main {
+  @apply ring-0 shadow-none bg-gray-50 dark:bg-gray-800 rounded-2xl p-6 border border-gray-300 dark:border-gray-700 relative before:absolute before:inset-1 before:rounded-[calc(var(--radius-2xl)-var(--spacing))] before:border before:bg-white dark:before:bg-gray-800 before:border-gray-300 dark:before:border-gray-700;
 }
 
-/* ── Badge (global) ── */
-
-.fi-badge {
-    @apply bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-100 rounded-none;
+.fi-simple-page-content {
+  @apply relative z-10;
 }
 
-/* ── Avatar ── */
-
-.fi-avatar:not(.fi-circular) {
-    @apply rounded-none;
+.fi-main-ctn {
+  @apply bg-gray-100 dark:bg-gray-900 h-[calc(100vh-4rem)] border-s border-t lg:rounded-ss-4xl border-gray-300 dark:border-gray-700 overflow-y-auto grid grid-rows-[auto_auto] justify-between sticky top-0;
 }
 
-/* ── Material Design: sharp corners reset ──
- * Only panel/chrome elements stay sharp.
- * Form components get rounded in _inputs.css / _fields.css
- */
+.fi-body.fi-body-has-sidebar-fully-collapsible-on-desktop
+  .fi-main-ctn:not(.fi-main-ctn-sidebar-open) {
+  @apply rounded-ss-none;
+}
 
-.fi-wi-stats-overview-stat,
-.fi-tenant-menu,
-.fi-dropdown-panel,
-.fi-topbar-item-active a,
-.fi-topbar-item-active button,
-.fi-tenant-menu-trigger,
-.fi-theme-switcher-btn,
-.fi-dropdown-list-item,
-.fi-ta-color-item,
-.fi-ta-content-grid .fi-ta-record,
-.fi-wi-stats-overview-stat-chart,
-.fi-in-color-item,
-.fi-in-repeatable.fi-contained .fi-in-repeatable-item,
-.fi-no-notification:not(.fi-inline),
-.fi-global-search-results-ctn,
-.fi-pagination-items,
-.fi-simple-main,
-.fi-sidebar-item-btn,
-.fi-absolute-positioning-context,
-.fi-modal:not(.fi-width-screen) .fi-modal-window:not(.fi-modal-slide-over-window),
-.fi-modal:not(.fi-width-screen) .fi-modal-window:not(.fi-modal-slide-over-window) .fi-modal-header.fi-sticky,
-.fi-modal:not(.fi-width-screen) .fi-modal-window:not(.fi-modal-slide-over-window) .fi-modal-footer.fi-sticky {
-    @apply rounded-none;
+.fi-body:not(.fi-body-has-topbar) .fi-main-ctn,
+.fi-body.fi-body-has-top-navigation .fi-main-ctn {
+  @apply rounded-ss-none;
+}
+
+.fi-main {
+  @apply block min-h-auto h-auto;
 }

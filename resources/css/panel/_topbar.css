@@ -1,52 +1,31 @@
-/* -----------------------------------------------
- * TOPBAR — Navigation bar, active/hover states,
- *          badges
- * ----------------------------------------------- */
-
-/* ── Structure ── */
-
-.fi-topbar nav {
-    @apply bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700;
+/* Topbar */
+.fi-topbar {
+  @apply ring-0 shadow-none bg-white dark:bg-gray-800 relative;
 }
 
-/* ── Labels ── */
-
-.fi-topbar-item-label {
-    @apply text-gray-700 dark:text-gray-300;
+/* Topbar items */
+.fi-topbar-item .fi-topbar-item-btn {
+  @apply rounded-full px-4;
 }
 
-/* ── Active state ── */
-
-.fi-topbar-item-active a svg {
-    @apply text-blue-700 dark:text-blue-400;
+.fi-topbar-item.fi-active .fi-topbar-item-btn {
+  @apply bg-primary-600 dark:bg-primary-500 transition-all duration-300 rounded-full shadow-sm;
 }
 
-.fi-topbar-item-active a span {
-    @apply text-blue-700 dark:text-blue-300 font-medium;
+.fi-topbar-item.fi-active .fi-topbar-item-label,
+.fi-topbar-item.fi-active .fi-topbar-item-icon,
+.fi-topbar-item.fi-active .fi-topbar-group-toggle-icon {
+  @apply text-primary-50;
 }
 
-.fi-topbar-item-active .fi-topbar-item-button {
-    @apply bg-blue-50 dark:bg-blue-900;
+.fi-topbar-item .fi-topbar-item-btn .fi-badge {
+  @apply rounded-full bg-primary-600 dark:bg-primary-500 text-white;
 }
 
-/* ── Hover & focus ── */
-
-.fi-topbar-item .fi-topbar-item-button {
-    @apply hover:bg-gray-100 dark:hover:bg-gray-700;
+.fi-topbar-item.fi-active .fi-topbar-item-btn .fi-badge {
+  @apply bg-primary-50 text-primary-900;
 }
 
-.fi-topbar-item-button:hover {
-    @apply bg-gray-100 dark:bg-gray-800;
-}
-
-.fi-topbar-item-button:focus-visible {
-    @apply bg-gray-100 dark:bg-gray-800
-           outline outline-4 outline-offset-0
-           outline-primary-500/30 dark:outline-primary-400/40;
-}
-
-/* ── Badges ── */
-
-.fi-topbar-item-button .fi-badge {
-    @apply bg-blue-200 dark:bg-blue-400 text-blue-900 dark:text-blue-900;
+.fi-topbar-nav-groups .fi-dropdown .fi-badge {
+  @apply rounded-full bg-primary-600 dark:bg-primary-500 text-white;
 }

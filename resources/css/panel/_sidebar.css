@@ -1,71 +1,53 @@
-/* -----------------------------------------------
- * SIDEBAR — Navigation structure, spacing,
- *           active/hover states, badges
- * ----------------------------------------------- */
 
-/* ── Structure & spacing ── */
 
-.fi-sidebar-header {
-    @apply bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700;
+.fi-tenant-menu-trigger {
+    @apply px-4 rounded-lg;
 }
 
-.fi-sidebar-nav {
-    scrollbar-gutter: auto;
-    @apply gap-y-1 px-2 pt-2 pb-2
-           lg:border-r lg:border-t lg:border-gray-200 lg:dark:border-gray-800
-           bg-gray-50 dark:bg-gray-950;
+.fi-sidebar-open .fi-sidebar-item .fi-sidebar-item-btn {
+    @apply px-4 rounded-lg;
 }
 
-.fi-sidebar-nav-tenant-menu-ctn {
-    @apply mx-4;
+.fi-sidebar-item.fi-active .fi-sidebar-item-btn {
+    @apply transition-all duration-300 rounded-lg shadow-sm bg-primary-600 dark:bg-primary-500;
 }
 
-.fi-sidebar-nav-groups {
-    @apply divide-y divide-gray-200 dark:divide-gray-600 gap-y-3;
+.fi-sidebar-item.fi-active .fi-sidebar-item-grouped-border-part {
+    @apply transition-all duration-300 bg-gray-50 dark:bg-gray-800;
 }
 
-.fi-sidebar-nav .fi-sidebar-group {
-    @apply px-2 py-2;
+.fi-sidebar-item.fi-active .fi-sidebar-item-btn .fi-sidebar-item-label,
+.fi-sidebar-item.fi-active .fi-sidebar-item-btn .fi-sidebar-item-icon {
+    @apply text-primary-50;
 }
 
-/* ── Labels ── */
-
-.fi-sidebar-item-label {
-    @apply text-gray-700 dark:text-gray-300;
+.fi-sidebar-item>.fi-sidebar-item-btn {
+    @apply hover:bg-gray-100 dark:hover:bg-gray-700 hover:transition-all hover:duration-300 hover:rounded-lg;
 }
 
-/* ── Active state ── */
-
-.fi-sidebar-item-active a svg {
-    @apply text-blue-700 dark:text-blue-400;
+.fi-sidebar-item:hover .fi-sidebar-item-btn .fi-sidebar-item-label,
+.fi-sidebar-item:hover .fi-sidebar-item-btn .fi-sidebar-item-icon {
+    @apply text-gray-800 transition-all duration-300 dark:text-gray-200;
 }
 
-.fi-sidebar-item-active a span {
-    @apply text-blue-700 dark:text-blue-300 font-medium;
+
+.fi-sidebar-item:hover.fi-active .fi-sidebar-item-btn {
+    @apply bg-primary-500 dark:bg-primary-600;
 }
 
-.fi-sidebar-item-active .fi-sidebar-item-button {
-    @apply bg-blue-50 dark:bg-blue-900;
+.fi-sidebar-item:hover.fi-active .fi-sidebar-item-grouped-border-part {
+    @apply transition-all duration-300 bg-gray-50 dark:bg-gray-800;
 }
 
-/* ── Hover & focus ── */
-
-.fi-sidebar-item .fi-sidebar-item-button {
-    @apply hover:bg-gray-100 dark:hover:bg-gray-700;
+.fi-sidebar-item:hover.fi-active .fi-sidebar-item-btn .fi-sidebar-item-label,
+.fi-sidebar-item:hover.fi-active .fi-sidebar-item-btn .fi-sidebar-item-icon {
+    @apply transition duration-200 text-gray-50;
 }
 
-.fi-sidebar-item-button:hover {
-    @apply bg-gray-100 dark:bg-gray-800;
+.fi-sidebar-item .fi-sidebar-item-badge-ctn .fi-badge {
+    @apply text-white rounded-lg bg-primary-600 dark:bg-primary-500;
 }
 
-.fi-sidebar-item-button:focus-visible {
-    @apply bg-gray-100 dark:bg-gray-800
-           outline outline-4 outline-offset-0
-           outline-primary-500/30 dark:outline-primary-400/40;
-}
-
-/* ── Badges ── */
-
-.fi-sidebar-item-button .fi-badge {
-    @apply bg-blue-200 dark:bg-blue-400 text-blue-900 dark:text-blue-900;
+.fi-sidebar-item.fi-active .fi-sidebar-item-badge-ctn .fi-badge {
+    @apply bg-primary-50 text-primary-900;
 }

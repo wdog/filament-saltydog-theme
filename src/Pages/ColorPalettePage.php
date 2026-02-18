@@ -55,14 +55,13 @@ class ColorPalettePage extends Page
         $defaults = FilamentSaltyDogTheme::get()->getDefaultColors();
 
         $this->data = [
-            'palette'         => null,
-            'primary_color'   => $preference?->primary_color ?? $defaults['primary'],
-            'secondary_color' => $preference?->secondary_color ?? $defaults['secondary'],
-            'info_color'      => $preference?->info_color ?? $defaults['info'],
-            'success_color'   => $preference?->success_color ?? $defaults['success'],
-            'warning_color'   => $preference?->warning_color ?? $defaults['warning'],
-            'danger_color'    => $preference?->danger_color ?? $defaults['danger'],
-            'gray_color'      => $preference?->gray_color ?? $defaults['gray'] ?? 'slate',
+            'palette'       => null,
+            'primary_color' => $preference?->primary_color ?? $defaults['primary'],
+            'info_color'    => $preference?->info_color ?? $defaults['info'],
+            'success_color' => $preference?->success_color ?? $defaults['success'],
+            'warning_color' => $preference?->warning_color ?? $defaults['warning'],
+            'danger_color'  => $preference?->danger_color ?? $defaults['danger'],
+            'gray_color'    => $preference?->gray_color ?? $defaults['gray'] ?? 'slate',
         ];
     }
 
@@ -97,7 +96,6 @@ class ColorPalettePage extends Page
                             $color = config('filament-palette.palette')[$state];
 
                             $set('primary_color', $color['primary']);
-                            $set('secondary_color', $color['secondary']);
                             $set('info_color', $color['info']);
                             $set('success_color', $color['success']);
                             $set('warning_color', $color['warning']);
@@ -112,7 +110,6 @@ class ColorPalettePage extends Page
                     ->schema([
                         Grid::make(['sm' => 2,  'xl' => 4])->schema([
                             ...$this->makeColorRow('primary_color', 'Primary', $chromaticOptions),
-                            ...$this->makeColorRow('secondary_color', 'Secondary', $chromaticOptions),
                         ]),
                     ]),
 
@@ -154,6 +151,8 @@ class ColorPalettePage extends Page
             ['user_id' => $user->getAuthIdentifier()],
             $colorData,
         );
+
+        cache()->forget(FilamentSaltyDogTheme::cacheKey($user->getAuthIdentifier()));
 
         Notification::make()
             ->title(__('Colors saved'))
